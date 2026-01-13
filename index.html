@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>FULL LOCK</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #ff4d4d;
+      padding: 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    #logo {
+      max-width: 200px;
+      margin-top: 10px;
+    }
+    section {
+      padding: 20px;
+    }
+    .opinion {
+      background-color: #333;
+      padding: 15px;
+      margin: 10px auto;
+      border-radius: 8px;
+      max-width: 600px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #ff4d4d;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e60000;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>FULL LOCK 🏎️</h1>
+  <img id="logo" src="logo.png" alt="FULL LOCK Logo">
+</header>
+
+<section>
+  <h2>Opiniones de volantes y simracers</h2>
+  
+  <div class="opinion">
+    <p><strong>SimRacer123:</strong> ¡Me encanta este volante, la sensación es increíble!</p>
+  </div>
+  <div class="opinion">
+    <p><strong>PilotoPro:</strong> La respuesta al freno es brutal, muy recomendable.</p>
+  </div>
+
+  <h3>Agrega tu opinión</h3>
+  <input type="text" id="userOpinion" placeholder="Escribe tu opinión aquí">
+  <button onclick="addOpinion()">Publicar</button>
+  
+  <div id="opinionsContainer"></div>
+</section>
+
+<script>
+  function addOpinion() {
+    const container = document.getElementById('opinionsContainer');
+    const input = document.getElementById('userOpinion');
+    const text = input.value.trim();
+    if(text !== "") {
+      const div = document.createElement('div');
+      div.className = 'opinion';
+      div.innerHTML = "<strong>Tú:</strong> " + text;
+      container.appendChild(div);
+      input.value = "";
+    } else {
+      alert("Escribe algo antes de publicar!");
+    }
+  }
+</script>
+
+</body>
+</html>
